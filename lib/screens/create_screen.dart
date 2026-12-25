@@ -167,6 +167,11 @@ class _CreateScreenState extends State<CreateScreen> {
       await file.writeAsBytes(bytes);
       await Share.shareXFiles([XFile(file.path)],
           text: noWatermark ? '' : 'Feito no app Frases para Refletir 🕊');
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Não foi possível compartilhar. Tente novamente.')));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
