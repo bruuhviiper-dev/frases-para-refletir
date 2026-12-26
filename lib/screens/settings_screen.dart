@@ -82,8 +82,8 @@ class SettingsScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.ios_share_rounded),
             title: const Text('Compartilhar o app'),
-            onTap: () => Share.share(
-                'Conheça o ${AppInfo.appName}! ${AppInfo.playUrl}'),
+            onTap: () => SharePlus.instance.share(ShareParams(
+                text: 'Conheça o ${AppInfo.appName}! ${AppInfo.playUrl}')),
           ),
           ListTile(
             leading: const Icon(Icons.apps_rounded),
